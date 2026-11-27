@@ -1,0 +1,18 @@
+{
+  "name": "family-hub-template",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Standalone Family Hub for a free Cloudflare account. Edit family.config.json, then deploy Pages + the digest worker.",
+  "type": "module",
+  "scripts": {
+    "sync-config": "node scripts/sync-config.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
+    "test": "node --test --test-concurrency=1 test/*.test.js",
+    "check": "node scripts/check-privacy.mjs && node scripts/check-syntax.mjs",
+    "dev": "wrangler pages dev public --port 8788",
+    "db:migrate:local": "wrangler d1 migrations apply family-hub --local",
+    "db:seed:local": "wrangler d1 execute family-hub --local --file=seed-sample.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply family-hub --remote",
+    "deploy": "wrangler pages deploy public --project-name family-hub"
+  }
+}

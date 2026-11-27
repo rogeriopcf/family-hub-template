@@ -1,0 +1,31 @@
+# Family Hub template — Cloudflare Pages + Pages Functions + D1.
+# Deploy from this folder: npx wrangler pages deploy public --project-name family-hub
+# Replace database_id after `npx wrangler d1 create family-hub`.
+# Put the same database_id in digest-worker/wrangler.toml.
+name = "family-hub"
+pages_build_output_dir = "public"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "family-hub"
+database_id = "00000000-0000-0000-0000-000000000001"
+migrations_dir = "migrations"
+
+[vars]
+# Shown in links. Parent emails live in family.config.json, not here.
+PUBLIC_BASE_URL = "https://family.example"
+# Cloudflare Access (Zero Trust, free). Fill these in after you create the application.
+# Leave the placeholders until then; sign-in will fail closed.
+ACCESS_TEAM_DOMAIN = "your-team.cloudflareaccess.com"
+ACCESS_AUD = "replace-with-your-access-application-aud"
+
+# Optional file uploads (Workers KV, free). Leave this commented out and uploads answer 503.
+# [[kv_namespaces]]
+# binding = "FAMILY_FILES"
+# id = "replace-with-your-kv-namespace-id"
+
+# Book-photo fill-in (Workers AI, free tier). Uncomment and redeploy, and keep
+# features.bookPhotoAI true in family.config.json. The button stays hidden until both are on.
+# [ai]
+# binding = "AI"

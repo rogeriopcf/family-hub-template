@@ -1,0 +1,38 @@
+# Daily digest for the Family Hub template. Same D1 database as the Pages project.
+# Deploy from this folder: npx wrangler deploy
+# Replace database_id with the id printed by `npx wrangler d1 create family-hub`.
+name = "family-hub-digest"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+preview_urls = false
+
+[triggers]
+# 07:00 UTC every day. For Europe/London that is 07:00 in winter and 08:00 in summer.
+# Change the hour and redeploy to match the family's morning. Cron is UTC.
+crons = ["0 7 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "family-hub"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+# Sends only to verified Email Routing destinations. scripts/sync-config.mjs rewrites
+# the addresses below from family.config.json. Do not add any other address here.
+[[send_email]]
+name = "EMAIL"
+# sync-config:begin
+allowed_destination_addresses = ["sam@family.example", "alex@family.example"]
+allowed_sender_addresses = ["digest@family.example"]
+# sync-config:end
+
+[vars]
+# sync-config:vars
+FROM_ADDRESS = "digest@family.example"
+FROM_NAME = "Parker Family Hub"
+# sync-config:vars-end
+# Set to "1" to make the cron log the digest and not send it.
+DIGEST_DRY_RUN = "0"
+
+# Secret (not here): DIGEST_TEST_TOKEN
+#   npx wrangler secret put DIGEST_TEST_TOKEN

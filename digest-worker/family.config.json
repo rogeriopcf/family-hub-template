@@ -1,0 +1,45 @@
+{
+  "title": "The Parker Family",
+  "hubTitle": "Leo & Maya",
+  "school": "Oakwood Primary",
+  "timezone": "Europe/London",
+  "siteName": "family.example",
+  "publicBaseUrl": "https://family.example",
+  "parents": [
+    {
+      "name": "Sam",
+      "email": "sam@family.example",
+      "initial": "S"
+    },
+    {
+      "name": "Alex",
+      "email": "alex@family.example",
+      "initial": "A"
+    }
+  ],
+  "kids": [
+    {
+      "name": "Leo",
+      "initial": "L",
+      "emoji": "🦊",
+      "color": "#f5c542",
+      "ink": "#422006"
+    },
+    {
+      "name": "Maya",
+      "initial": "M",
+      "emoji": "🌸",
+      "color": "#e07aa8",
+      "ink": "#831843"
+    }
+  ],
+  "features": {
+    "parentChatWall": true,
+    "bookPhotoAI": true
+  },
+  "digest": {
+    "lookAheadDays": 3,
+    "fromEmail": "digest@family.example",
+    "fromName": "Parker Family Hub"
+  }
+}

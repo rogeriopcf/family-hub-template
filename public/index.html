@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Family hub</title>
+  <link rel="preload" href="/assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/baloo2-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/caveat-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/family.css">
+  <meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17131f" media="(prefers-color-scheme: dark)">
+</head>
+<body class="fam">
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main" class="container">
+    <header class="hub-head">
+      <div class="easel-copy">
+        <p class="hub-kicker" id="hub-kicker">Family hub</p>
+        <h1 data-base="Family hub">Family hub</h1>
+        <p class="page-date" id="today-line"></p>
+      </div>
+    </header>
+    <div id="postits" class="postits" hidden></div>
+    <div class="top-tools">
+      <button class="coming" type="button" id="coming" hidden>
+        <span id="coming-text"></span>
+        <span class="coming-chev" aria-hidden="true">›</span>
+      </button>
+      <div class="fam-stats" id="stats" aria-live="polite"></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="fam-bar">
+        <div class="chips" id="kids" role="group" aria-label="Show items for"></div>
+      </div>
+    </div>
+
+    <div class="layout">
+    <div class="dash" id="dash">
+      <div id="pin-strip" class="pin-strip" hidden></div>
+      <section class="card wide cal-card t-cal" data-sec="cal" aria-labelledby="cal-h">
+        <div class="card-h"><h2 id="cal-h" data-base="🗓️ Calendar">🗓️ Calendar</h2><span class="sum" id="cal-sum"></span></div>
+        <div class="cal-top">
+          <div class="cal-nav">
+            <button class="btn" type="button" id="cal-prev" aria-label="Previous month">‹</button>
+            <span class="cal-title" id="cal-title" aria-live="polite"></span>
+            <button class="btn" type="button" id="cal-next" aria-label="Next month">›</button>
+            <button class="btn small" type="button" id="cal-today">Today</button>
+          </div>
+          <button class="btn every-week" type="button" id="every-week">Every week</button>
+          <div class="seg" role="group" aria-label="Calendar view">
+            <button type="button" id="view-month" aria-pressed="true">Month</button>
+            <button type="button" id="view-agenda" aria-pressed="false">List</button>
+          </div>
+        </div>
+        <p class="swipe-hint" id="swipe-hint">Swipe to change month</p>
+        <div id="cal"></div>
+        <div id="daydetail"></div>
+        <p class="hint cal-hint">Tap an entry to open it. Press and hold to edit, add or delete.</p>
+        <div class="legend-row" id="legend" aria-hidden="true">
+          <span><i class="dot t-club"></i>Clubs</span><span><i class="dot t-trip"></i>Trips</span><span><i class="dot t-homework"></i>Homework</span>
+          <span><i class="dot t-payment"></i>Payments</span><span><i class="dot t-event"></i>Events &amp; dates</span><span><i class="dot t-term"></i>Term</span><span><i class="dot t-holiday"></i>Holidays</span><span><i class="dot"></i>Other</span>
+        </div>
+      </section>
+      <section class="card wide t-learn" id="learn-card" data-sec="learn" aria-labelledby="learn-h">
+        <div class="card-h"><h2 id="learn-h" data-base="📖 Reading &amp; learning">📖 Reading &amp; learning</h2><span class="sum" id="learn-sum"></span></div>
+        <div id="learn"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card half t-club" data-sec="clubs" aria-labelledby="clubs-h">
+        <div class="card-h"><h2 id="clubs-h" data-base="🎨 Clubs &amp; activities">🎨 Clubs &amp; activities</h2><span class="sum" id="clubs-sum"></span></div>
+        <div id="clubs"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card half t-trip" data-sec="trips" aria-labelledby="trips-h">
+        <div class="card-h"><h2 id="trips-h" data-base="🚌 School trips">🚌 School trips</h2><span class="sum" id="trips-sum"></span></div>
+        <div id="trips"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card half t-payment" data-sec="pay" aria-labelledby="pay-h">
+        <div class="card-h"><h2 id="pay-h" data-base="💷 Payments">💷 Payments</h2><span class="sum" id="pay-sum"></span></div>
+        <div id="payments"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card half t-notes" data-sec="events" aria-labelledby="events-h">
+        <div class="card-h"><h2 id="events-h" data-base="🎉 Dates, events &amp; term">🎉 Dates, events &amp; term</h2><span class="sum" id="events-sum"></span>
+          <button class="btn small" type="button" id="toggle-past" aria-pressed="false">Show past</button></div>
+        <div id="events"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card wide t-school" data-sec="school" aria-labelledby="school-h">
+        <div class="card-h"><h2 id="school-h" data-base="🏫 School info">🏫 School info</h2><span class="sum" id="school-sum"></span></div>
+        <div id="school"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <section class="card half t-notes" data-sec="notes" aria-labelledby="notes-h">
+        <div class="card-h"><h2 id="notes-h" data-base="📌 Notes">📌 Notes</h2><span class="sum" id="notes-sum"></span><button class="btn small" type="button" id="add-note">+ Note</button></div>
+        <div id="notes"><p class="fam-empty">Loading…</p></div>
+      </section>
+      <div class="card wide hidden-box" id="hidden-box" hidden></div>
+      <button class="add-section" type="button" id="add-section" hidden>+ Add section</button>
+    </div>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="week-sheet" aria-labelledby="week-h">
+    <div class="sheet-h">
+      <h2 id="week-h">🔁 Every week</h2>
+      <button class="btn" type="button" id="week-close">Close</button>
+    </div>
+    <div class="sheet-tools"><button class="btn small" type="button" id="add-routine">+ Routine</button><span class="sum" id="week-sum"></span></div>
+    <div id="week"><p class="fam-empty">Loading…</p></div>
+    <p class="hint">Regular clubs and routines. Close to return to the calendar.</p>
+  </dialog>
+
+  <section class="chat-panel" id="chat-panel" aria-labelledby="chat-h" hidden>
+    <div class="chat-panel-h"><h2 id="chat-h">💬 Parent chat</h2><button type="button" id="chat-close" aria-label="Close chat">✕</button></div>
+    <div class="card chat" id="chat"><p class="empty">Loading…</p></div>
+  </section>
+
+  <footer class="site-footer"><div class="container"><p>Private family hub</p><p class="ver" id="ver"></p></div></footer>
+  <nav class="dock" aria-label="Page tools">
+    <button class="dock-btn" type="button" id="dock-add" aria-expanded="false" aria-controls="add-menu">+ Add</button>
+    <button class="chat-fab dock-chat" type="button" id="chat-fab" aria-controls="chat-panel" aria-expanded="false" aria-label="Parent chat">
+      <span aria-hidden="true">💬</span><span class="count" id="chat-count" hidden>0</span>
+    </button>
+    <button class="dock-btn" type="button" id="dock-menu" aria-expanded="false" aria-controls="tool-menu" aria-label="Menu">⋮</button>
+  </nav>
+  <div class="dock-pop" id="add-menu" hidden>
+    <div class="add-row" role="group" aria-label="Add">
+      <button class="btn t-club" type="button" data-add="club">🎨 + Club</button>
+      <button class="btn t-trip" type="button" data-add="trip">🚌 + Trip</button>
+      <button class="btn t-homework" type="button" data-add="homework">📚 + Homework</button>
+      <button class="btn t-payment" type="button" data-add="payment">💷 + Payment</button>
+      <button class="btn t-event" type="button" data-add="event" id="add-event">🎉 + Event</button>
+      <button class="btn" type="button" id="add-postit">📝 New note</button>
+    </div>
+  </div>
+  <div class="dock-pop" id="tool-menu" hidden>
+    <button class="btn" type="button" id="edit-page" hidden>Edit page</button>
+    <p class="dock-who muted small">Signed in as <strong id="whoami">…</strong></p>
+    <a class="dock-out" href="/cdn-cgi/access/logout">Sign out</a>
+  </div>
+  <script src="/family-config.js"></script>
+  <script src="/assets/app.js"></script>
+  <script src="/assets/hub.js"></script>
+  <script src="/assets/chat-wall.js"></script>
+  <script src="/assets/family-ui.js"></script>
+  <script src="/assets/family-hub.js"></script>
+  <script src="/assets/family.js"></script>
+</body>
+</html>
